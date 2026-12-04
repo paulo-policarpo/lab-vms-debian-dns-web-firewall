@@ -29,3 +29,20 @@
 | Site | `www.workshop.local`, em /var/www/www.workshop.local |
 
 Serviços `nginx`, `php8.4-fpm` e `mariadb` ativos e habilitados no boot. O MariaDB escuta apenas em 127.0.0.1, então só aceita conexões locais.
+
+
+## hatdebian (host)
+
+| Item | Valor |
+|---|---|
+| Sistema | Debian GNU/Linux 12 (bookworm) |
+| Kernel | 6.1.0-54-amd64 |
+| Hipervisor | VirtualBox 7.2.22 |
+| enp3s0 | 192.168.1.8/24 (rede doméstica, por DHCP) |
+| vboxnet0 | 192.168.56.1/24 (rede dos servidores) |
+| vboxnet1 | 192.168.57.1/24 (rede dos clientes) |
+| Gateway padrão | 192.168.1.1 |
+| Encaminhamento de pacotes (ip_forward) | 0 (desligado) |
+
+O host não encaminha pacotes entre as redes. Quem faz isso é a deb-FIREWALL.
+

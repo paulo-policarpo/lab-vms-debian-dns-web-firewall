@@ -15,4 +15,4 @@ Laboratório em VirtualBox com duas redes host-only, um firewall Debian com NAT,
 
 ## Ferramentas
 
-VirtualBox, Debian 12, iptables, BIND9, nginx, PHP, MariaDB, Git e GitHub.
+VirtualBox, Debian 12 (host), Debian 13 (VMs), iptables, BIND9, nginx, PHP, MariaDB, Git e GitHub.
