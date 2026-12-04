@@ -46,3 +46,19 @@ Serviços `nginx`, `php8.4-fpm` e `mariadb` ativos e habilitados no boot. O Mari
 
 O host não encaminha pacotes entre as redes. Quem faz isso é a deb-FIREWALL.
 
+
+## deb-FIREWALL (hostname: firewall)
+
+| Item | Valor |
+|---|---|
+| Sistema | Debian GNU/Linux 13 (trixie) |
+| Kernel | 6.12.90+deb13.1-amd64 |
+| enp0s3 | 10.0.2.15/24 (NAT do VirtualBox, saída para a internet) |
+| enp0s8 | 192.168.56.250/24 (rede dos servidores) |
+| enp0s9 | 192.168.57.250/24 (rede dos clientes) |
+| Rota padrão | via 10.0.2.2, pela enp0s3 |
+| Encaminhamento de pacotes (ip_forward) | 1 (ligado) |
+| iptables | 1.8.11 (legacy) |
+| Regras no boot | netfilter-persistent habilitado |
+
+Esta VM é o gateway das redes 56 e 57 e faz o NAT para a internet.
