@@ -62,3 +62,18 @@ O host não encaminha pacotes entre as redes. Quem faz isso é a deb-FIREWALL.
 | Regras no boot | netfilter-persistent habilitado |
 
 Esta VM é o gateway das redes 56 e 57 e faz o NAT para a internet.
+
+
+## tuxx (cliente de teste)
+
+| Item | Valor |
+|---|---|
+| Hostname | tux-VirtualBox |
+| Sistema | Linux Mint 22.3 |
+| Kernel | 7.0.0-29-generic |
+| Interface | enp0s3 |
+| IP | 192.168.57.50/24 (estático) |
+| Gateway | 192.168.57.250 (deb-FIREWALL) |
+| DNS | 192.168.56.100 (deb-DNS) |
+
+Os dados foram coletados no terminal da própria VM, porque o acesso por SSH ainda não funciona nela.
