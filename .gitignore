@@ -1,0 +1,10 @@
+.env
+*.pem
+*.key
+*.crt
+*.log
+*.tmp
+*.bak
+*.swp
+dump*.sql
+*.sql.gz
