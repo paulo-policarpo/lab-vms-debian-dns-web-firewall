@@ -1,0 +1,2 @@
+zone workshop.local/IN: loaded serial 2026030901
+OK

@@ -1,0 +1,26 @@
+
+; <<>> DiG 9.20.23-1~deb13u1-Debian <<>> @127.0.0.1 www.workshop.local
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; WARNING: .local is reserved for Multicast DNS
+;; You are currently testing what happens when an mDNS query is leaked to DNS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47490
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 08dcaeb4ec44cdb0010000006b13353fe7c2099c8ce78305 (good)
+;; QUESTION SECTION:
+;www.workshop.local.		IN	A
+
+;; ANSWER SECTION:
+www.workshop.local.	3600	IN	A	192.168.56.120
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#53(127.0.0.1) (UDP)
+;; WHEN: Fri Dec 04 18:48:47 -03 2026
+;; MSG SIZE  rcvd: 91
+
+www.workshop.local.
+192.168.56.120

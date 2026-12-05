@@ -1,0 +1,7 @@
+//
+// Do any local configuration here
+//
+zone "workshop.local" {
+      type master;
+      file "db.workshop.local";
+};
