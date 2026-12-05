@@ -1,0 +1,12 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                               
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=757,fd=6),("nginx",pid=756,fd=6))
+LISTEN 0      80         127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=754,fd=30))                   
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=713,fd=6))                        
+LISTEN 0      511          0.0.0.0:443       0.0.0.0:*    users:(("nginx",pid=757,fd=5),("nginx",pid=756,fd=5))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=713,fd=7))                        
+Database
+information_schema
+mysql
+performance_schema
+sys
+todo_app

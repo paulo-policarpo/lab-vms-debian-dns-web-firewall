@@ -1,0 +1,4 @@
+subject=C=BR, ST=Minas Gerais, L=BH, O=Internet Widgits Pty Ltd, OU=TI, CN=www.workshop.local
+issuer=C=BR, ST=Minas Gerais, L=BH, O=Internet Widgits Pty Ltd, OU=TI, CN=www.workshop.local
+notBefore=Mar 11 12:32:47 2026 GMT
+notAfter=Mar 11 12:32:47 2027 GMT
