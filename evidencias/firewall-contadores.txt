@@ -1,0 +1,38 @@
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        2   108 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0           
+2      483 64279 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+3        1    60 ACCEPT     tcp  --  *      *       192.168.56.0/24      0.0.0.0/0            tcp dpt:22
+4        0     0 ACCEPT     tcp  --  *      *       192.168.57.0/24      0.0.0.0/0            tcp dpt:22
+5        0     0 ACCEPT     icmp --  *      *       192.168.56.0/24      0.0.0.0/0            icmptype 8
+6        0     0 ACCEPT     icmp --  *      *       192.168.57.0/24      0.0.0.0/0            icmptype 8
+7        0     0 ACCEPT     tcp  --  *      *       192.168.57.0/24      0.0.0.0/0            tcp dpt:3128
+8        0     0 LOG        tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:80 LOG flags 0 level 4 prefix "Acesso-80 "
+9        0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:80
+10       0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:XXXXX recent: SET name: abre-ssh side: source mask: 255.255.255.255
+11       0     0 ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22 recent: UPDATE seconds: 10 hit_count: 4 name: abre-ssh side: source mask: 255.255.255.255
+12       0     0 DROP       tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:YYYYY recent: REMOVE name: abre-ssh side: source mask: 255.255.255.255
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 ACCEPT     all  --  enp0s8 enp0s3  0.0.0.0/0            0.0.0.0/0           
+2        0     0 ACCEPT     all  --  enp0s3 enp0s8  0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+3        0     0 ACCEPT     all  --  enp0s3 enp0s9  0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+4        0     0 ACCEPT     all  --  enp0s9 enp0s3  0.0.0.0/0            0.0.0.0/0           
+5        0     0 ACCEPT     udp  --  enp0s9 enp0s8  0.0.0.0/0            192.168.56.100       udp dpt:53
+6        0     0 ACCEPT     tcp  --  enp0s9 enp0s8  0.0.0.0/0            192.168.56.100       tcp dpt:53
+7        0     0 ACCEPT     all  --  enp0s8 enp0s9  0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+8        0     0 ACCEPT     icmp --  *      *       192.168.57.0/24      192.168.56.0/24      icmptype 8
+9        0     0 ACCEPT     tcp  --  *      *       192.168.56.0/24      0.0.0.0/0            tcp dpt:80
+10       0     0 ACCEPT     tcp  --  *      *       192.168.56.0/24      0.0.0.0/0            tcp dpt:443
+11       0     0 ACCEPT     udp  --  *      *       192.168.56.100       0.0.0.0/0            udp dpt:53
+12       0     0 ACCEPT     tcp  --  *      *       192.168.57.0/24      192.168.56.120       tcp dpt:443
+13       0     0 ACCEPT     icmp --  *      *       192.168.57.0/24      0.0.0.0/0            icmptype 8
+14       0     0 ACCEPT     tcp  --  *      *       192.168.57.0/24      0.0.0.0/0            multiport dports 25,110,143,465,587,993,995
+
+Chain OUTPUT (policy ACCEPT 487 packets, 29953 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+Chain POSTROUTING (policy ACCEPT 231 packets, 12474 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 MASQUERADE  all  --  *      enp0s3  192.168.56.0/24      0.0.0.0/0           
+    0     0 MASQUERADE  all  --  *      enp0s3  192.168.57.0/24      0.0.0.0/0           
