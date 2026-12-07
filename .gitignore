@@ -9,3 +9,4 @@
 dump*.sql
 *.sql.gz
 *.raw
+app/conexao.php
