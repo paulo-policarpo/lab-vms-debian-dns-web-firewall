@@ -1,0 +1,6 @@
+SQL injection no login: email=admin' OR '1'='1 e senha=qualquercoisa
+Conclusao: bloqueado pelos prepared statements
+
+Forca bruta: 5 tentativas seguidas de login com senha errada
+Resultado: tentativas 1 a 5, todas codigo:200, sem bloqueio ou atraso
+Conclusao: sem protecao contra forca bruta

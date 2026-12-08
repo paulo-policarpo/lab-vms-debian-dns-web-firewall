@@ -76,4 +76,3 @@ Esta VM é o gateway das redes 56 e 57 e faz o NAT para a internet.
 | Gateway | 192.168.57.250 (deb-FIREWALL) |
 | DNS | 192.168.56.100 (deb-DNS) |
 
-Os dados foram coletados no terminal da própria VM, porque o acesso por SSH ainda não funciona nela.
