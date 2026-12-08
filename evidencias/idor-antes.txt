@@ -1,0 +1,3 @@
+Login usuario B: codigo:302
+POST id=9 com sessao do usuario B: codigo:302
+Tarefa 9 na lista do usuario A depois: 0 ocorrencias (tarefa apagada)
