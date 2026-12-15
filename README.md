@@ -42,12 +42,21 @@ Gerenciador de tarefas em PHP (PDO), com login, cadastro e lista de tarefas por 
 | [`docs/inventario.md`](docs/inventario.md) | Sistema, versões e rede de cada máquina |
 | [`docs/dns.md`](docs/dns.md) | Zona, testes e correção de um problema real nos forwarders |
 | [`docs/web.md`](docs/web.md) | nginx, PHP-FPM, MariaDB, HTTPS e banco de dados |
-| [`docs/firewall.md`](docs/firewall.md) | Regras, NAT, port knocking e testes de bloqueio |
+| [`docs/firewall.md`](docs/firewall.md) | Regras, NAT e testes de bloqueio |
 | [`docs/seguranca.md`](docs/seguranca.md) | Testes de IDOR, SQL injection e força bruta |
+| [`docs/firewall-review.md`](docs/firewall-review.md) | Revisão do firewall e reversão |
+| [`docs/registro-2026-12-14.md`](docs/registro-2026-12-14.md) | Hardening de SSH, proxy, atualização e NTP |
 
 ## Problema real resolvido
 
 O servidor DNS apresentava timeouts constantes ao tentar resolver nomes externos. A investigação (ping, dig em UDP e TCP, comparação com outros servidores e teste a partir do host) mostrou que o bloqueio estava fora do lab, na rede, e não no firewall. A correção foi trocar o forwarder problemático por outro. Detalhes em [`docs/dns.md`](docs/dns.md).
+
+## Administração e operação
+
+- SSH por chave nas três VMs do lab (firewall, DNS e web), sem login de root nem por senha.
+- No firewall, SSH aceito somente do host de administração.
+- Acesso dos clientes à internet pelo Squid, sem saída direta.
+- Horário sincronizado por NTP (`systemd-timesyncd`).
 
 ## Testes de segurança
 
@@ -64,7 +73,7 @@ Detalhes em [`docs/seguranca.md`](docs/seguranca.md).
 ## Como reproduzir
 
 1. Criar as 4 VMs no VirtualBox, nas redes 192.168.56.0/24 e 192.168.57.0/24, conforme [`docs/inventario.md`](docs/inventario.md).
-2. Configurar o firewall com as regras de [`configs/firewall/iptables-save.txt`](configs/firewall/iptables-save.txt) (as portas do port knocking estão mascaradas).
+2. Configurar o firewall com as regras de [`configs/firewall/iptables-save.txt`](configs/firewall/iptables-save.txt) (salve como arquivo de regras e ajuste interfaces e IPs).
 3. Configurar o BIND9 com os arquivos de [`configs/dns/`](configs/dns/).
 4. Configurar o nginx com [`configs/web/nginx-site.conf`](configs/web/nginx-site.conf) e instalar a aplicação conforme [`app/README.md`](app/README.md).
 
@@ -72,7 +81,7 @@ Detalhes em [`docs/seguranca.md`](docs/seguranca.md).
 
 - Diagnosticar um problema de rede isolando cada ponto do caminho (ping, UDP, TCP, host vs. VM) antes de mudar qualquer configuração.
 - A diferença entre o firewall de uma VM e o do host, e por que testar do lugar certo importa (o host não passa pelo firewall do lab).
-- Ler regras de iptables e identificar redundância e ordem de precedência (o port knocking depois de uma regra mais permissiva não tem efeito).
+- Ler regras de iptables e identificar redundância e ordem de precedência (uma regra mais permissiva anterior anula as que vêm depois).
 - Reproduzir uma falha de segurança (IDOR) com `curl`, guardando sessão em cookies, e confirmar com evidência antes e depois.
 - Usar Git e GitHub no dia a dia: commits pequenos, `.gitignore` para nunca versionar segredos, e `--force-with-lease` para corrigir histórico com segurança.
 
@@ -89,10 +98,11 @@ Detalhes em [`docs/seguranca.md`](docs/seguranca.md).
 - Atualizar o registro `windows` para `tuxx` (aumentando o serial da zona).
 - Restringir a recursão às redes do lab.
 
-**Firewall**
-- Remover regras redundantes na FORWARD.
-- Trocar o SSH como root com senha por usuário comum com chave.
-- Reposicionar ou remover o port knocking.
+**Infraestrutura**
+- Backup do banco com teste de restauração.
+- Monitoramento com Zabbix e logs centralizados.
+- Máquina dedicada de administração.
+- Revisar as regras de saída do Squid.
 
 ## Ferramentas
 
